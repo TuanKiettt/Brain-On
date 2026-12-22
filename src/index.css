@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+/* Khai báo 2 file font local */
+@font-face {
+  font-family: "FontHeading";
+  src: url("/fonts/BeVietnamPro-Bold.ttf") format("truetype");
+  font-weight: 400; /* đổi theo weight thực tế: 400, 500, 700... */
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "FontBody";
+  src: url("/fonts/DelaGothicOne-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Đăng ký font vào Tailwind CSS v4 */
+@theme {
+  --font-heading: "FontHeading", sans-serif;
+  --font-sans: "FontBody", sans-serif;
+  --color-brain-lime: #d7f75b;
+  --color-brain-violet: #8b72ff;
+}
