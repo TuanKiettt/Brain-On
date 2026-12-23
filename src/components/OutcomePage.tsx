@@ -19,7 +19,7 @@ function OutcomePage({ photo, onClose }: {
         <button type="button" onClick={onClose} className={buttonClass}>
           <img src={frame + 'close_btn.png'} width={836} height={243} alt="Đóng" />
         </button>
-        <button type="button" onClick={onClose} className={`${buttonClass} grid aspect-836/243 place-items-center bg-brain-lime font-black text-[3.1cqw] text-brain-violet uppercase`}>
+        <button type="button" onClick={onClose} className={`${buttonClass} grid aspect-836/243 place-items-center bg-brain-lime font-sans text-[3.3cqw]/none text-brain-violet uppercase`}>
           Chơi lại
         </button>
         <button type="button" onClick={() => window.print()} className={buttonClass}>
