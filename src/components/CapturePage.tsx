@@ -4,7 +4,10 @@ const assets = import.meta.env.BASE_URL + 'images/'
 const frame = assets + 'frame_5/'
 const buttonClass = 'w-[47.2%] rounded-full enabled:cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white'
 
-function CapturePage({ onBack }: { onBack: () => void }) {
+function CapturePage({ onBack, onContinue }: {
+  onBack: () => void
+  onContinue: (photo: string) => void
+}) {
   const preview = useRef<HTMLVideoElement>(null)
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading')
   const [attempt, setAttempt] = useState(0)
@@ -90,13 +93,19 @@ function CapturePage({ onBack }: { onBack: () => void }) {
       </h1>
 
       <div className="absolute inset-x-[7.25%] top-[35.15%] flex justify-between">
-        <button type="button" onClick={onBack} className={buttonClass}>
-          <img src={frame + 'back_btn.png'} width={1242} height={361} alt="Quay lại" />
+        <button type="button" onClick={photo ? restartCamera : onBack} className={buttonClass}>
+          {photo ? (
+            <img src={assets + 'F6 - Chụp lại_.png'} width={836} height={243} alt="Chụp lại" className="w-full" />
+          ) : (
+            <img src={frame + 'back_btn.png'} width={1242} height={361} alt="Quay lại" />
+          )}
         </button>
-        <button type="button" onClick={photo || status === 'error' ? restartCamera : () => setCountdown(3)} disabled={countdown !== undefined || (!photo && status === 'loading')} className={buttonClass}>
-          {photo || status === 'error' ? (
+        <button type="button" onClick={photo ? () => onContinue(photo) : status === 'error' ? restartCamera : () => setCountdown(3)} disabled={countdown !== undefined || (!photo && status === 'loading')} className={buttonClass}>
+          {photo ? (
+            <img src={frame + 'continue_btn.png'} width={1242} height={361} alt="Tiếp tục" />
+          ) : status === 'error' ? (
             <span className="grid aspect-1242/361 place-items-center rounded-full bg-brain-lime font-sans text-[4.5cqw] text-brain-violet uppercase">
-              {photo ? 'Chụp lại' : 'Thử lại'}
+              Thử lại
             </span>
           ) : (
             <img src={frame + 'capture_btn.png'} width={1242} height={361} alt="Chụp ảnh" />

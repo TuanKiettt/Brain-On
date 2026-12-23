@@ -1,10 +1,10 @@
 @import "tailwindcss";
 
-/* Khai báo 2 file font local */
+/* Khai báo font local */
 @font-face {
   font-family: "FontHeading";
   src: url("/fonts/BeVietnamPro-Bold.ttf") format("truetype");
-  font-weight: 400; /* đổi theo weight thực tế: 400, 500, 700... */
+  font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
@@ -12,7 +12,15 @@
 @font-face {
   font-family: "FontBody";
   src: url("/fonts/DelaGothicOne-Regular.ttf") format("truetype");
-  font-weight: 400;
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "FontHeading";
+  src: url("/fonts/BeVietnamPro-ExtraBold.ttf") format("truetype");
+  font-weight: 800;
   font-style: normal;
   font-display: swap;
 }

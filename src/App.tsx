@@ -1,14 +1,15 @@
 import { useState, type ReactNode } from 'react'
 import CapturePage from './components/CapturePage'
+import OutcomePage from './components/OutcomePage'
 import PortraitSelectionPage, { type PortraitVersion } from './components/PortraitSelectionPage'
 import ResultPage from './components/ResultPage'
 import SelectionPage from './components/SelectionPage'
 import WelcomePage from './components/WelcomePage'
 import { getResult, type Answer } from './quiz'
 
-function PhotoboothLayout({ children }: { children: ReactNode }) {
+function PhotoboothLayout({ children, printingPhoto }: { children: ReactNode; printingPhoto: boolean }) {
   return (
-    <div className="relative isolate @container aspect-2160/3840 w-[min(100%,56.25dvh)] font-heading">
+    <div className={`relative isolate @container aspect-2160/3840 w-[min(100%,56.25dvh)] font-heading ${printingPhoto ? 'print:hidden' : ''}`}>
       <header className="absolute inset-x-[4.75%] top-[5%] z-10">
         <img
           className="block h-auto w-full"
@@ -28,12 +29,13 @@ function PhotoboothLayout({ children }: { children: ReactNode }) {
 }
 
 function App() {
-  const [page, setPage] = useState<'welcome' | 'selection' | 'result' | 'portrait' | 'capture'>('welcome')
+  const [page, setPage] = useState<'welcome' | 'selection' | 'result' | 'portrait' | 'capture' | 'outcome'>('welcome')
   const [answers, setAnswers] = useState<[Answer, Answer, Answer]>()
   const [portraitVersion, setPortraitVersion] = useState<PortraitVersion>()
+  const [photo, setPhoto] = useState<string>()
 
   return (
-    <PhotoboothLayout>
+    <PhotoboothLayout printingPhoto={page === 'outcome'}>
       {page === 'welcome' && <WelcomePage onStart={() => setPage('selection')} />}
       {page === 'selection' && (
         <SelectionPage
@@ -64,7 +66,26 @@ function App() {
           onContinue={() => setPage('capture')}
         />
       )}
-      {page === 'capture' && <CapturePage onBack={() => setPage('portrait')} />}
+      {page === 'capture' && (
+        <CapturePage
+          onBack={() => setPage('portrait')}
+          onContinue={(capturedPhoto) => {
+            setPhoto(capturedPhoto)
+            setPage('outcome')
+          }}
+        />
+      )}
+      {page === 'outcome' && photo && (
+        <OutcomePage
+          photo={photo}
+          onClose={() => {
+            setPhoto(undefined)
+            setAnswers(undefined)
+            setPortraitVersion(undefined)
+            setPage('welcome')
+          }}
+        />
+      )}
     </PhotoboothLayout>
   )
 }
